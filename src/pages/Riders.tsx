@@ -149,7 +149,7 @@ const Riders: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold text-gray-900">Riders</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Ridesrs</h1>
         <button
           onClick={() => setShowAddForm(true)}
           className="admin-button px-4 py-2 rounded-lg text-white font-semibold flex items-center hover:transform hover:scale-105 transition-all"
