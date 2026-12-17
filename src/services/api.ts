@@ -441,7 +441,7 @@ class AdminApiService {
   async getProducts(): Promise<Product[]> {
     if (USE_MOCK_DATA) {
       await new Promise(resolve => setTimeout(resolve, 500))
-      return [...mockProducts]
+      return [...mockProducts] as unknown as Product[]
     }
     return this.request<Product[]>('/admin/products')
   }
@@ -451,7 +451,7 @@ class AdminApiService {
       await new Promise(resolve => setTimeout(resolve, 300))
       const product = mockProducts.find(p => p.id === id)
       if (!product) throw new Error('Product not found')
-      return product
+      return product as unknown as Product
     }
     return this.request<Product>(`/admin/products/${id}`)
   }
@@ -510,9 +510,9 @@ class AdminApiService {
         category,
         updatedAt: new Date().toISOString() 
       }
-      return mockProducts[index]
+      return mockProducts[index] as unknown as Product
     }
-    
+
     console.log('  Making API request to PUT /admin/products/' + id)
     try {
       const result = await this.request<Product>(`/admin/products/${id}`, {
