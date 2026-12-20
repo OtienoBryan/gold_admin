@@ -98,6 +98,7 @@ export interface Product {
   isNewArrival: boolean
   isPopularWine?: boolean
   requiresAgeVerification: boolean
+  showPrice: boolean
   category: Category
   categoryId: number
   subcategory?: SubCategory

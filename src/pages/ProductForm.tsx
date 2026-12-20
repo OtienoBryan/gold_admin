@@ -43,6 +43,7 @@ const ProductForm: React.FC = () => {
     isInShipment: false,
     isPopularWine: false,
     requiresAgeVerification: false,
+    showPrice: false,
     categoryId: '',
     subcategoryId: '',
     year: '',
@@ -105,6 +106,7 @@ const ProductForm: React.FC = () => {
             isInShipment: parseBool((product as any).isInShipment, false),
             isPopularWine: parseBool((product as any).isPopularWine, false),
             requiresAgeVerification: parseBool(product.requiresAgeVerification, false),
+            showPrice: parseBool((product as any).showPrice, false),
             categoryId: product.categoryId ? product.categoryId.toString() : '',
             subcategoryId: (product.subcategoryId && product.subcategoryId !== null) ? product.subcategoryId.toString() : '',
             year: (product as any).specs?.year || '',
@@ -320,6 +322,7 @@ const ProductForm: React.FC = () => {
         isInShipment: formData.isInShipment,
         isPopularWine: false,
         requiresAgeVerification: false,
+        showPrice: formData.showPrice,
         categoryId: parseInt(formData.categoryId),
         subcategoryId: formData.subcategoryId && formData.subcategoryId !== '' ? parseInt(formData.subcategoryId) : undefined,
         specs: {
@@ -705,6 +708,14 @@ const ProductForm: React.FC = () => {
                     <div>
                       <span className="text-sm font-medium text-gray-700">Featured</span>
                       <p className="text-xs text-gray-400">Highlighted on the homepage</p>
+                    </div>
+                  </label>
+                  <label className={`flex items-center gap-2.5 cursor-pointer p-3 rounded-lg border-2 transition-colors ${formData.showPrice ? 'border-green-400 bg-green-50' : 'border-gray-200 hover:border-gray-300'}`}>
+                    <input type="checkbox" name="showPrice" checked={formData.showPrice} onChange={handleInputChange}
+                      className="w-4 h-4 text-green-600 rounded focus:ring-2 focus:ring-green-500" />
+                    <div>
+                      <span className={`text-sm font-medium ${formData.showPrice ? 'text-green-700' : 'text-gray-700'}`}>Show Price</span>
+                      <p className="text-xs text-gray-400">Display asking price to website visitors</p>
                     </div>
                   </label>
                 </div>

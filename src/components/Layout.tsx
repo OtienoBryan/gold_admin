@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import {
@@ -13,6 +13,7 @@ import {
   FileText,
   Layers,
   Image,
+  Eye,
 } from 'lucide-react'
 
 interface LayoutProps {
@@ -21,8 +22,18 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [pendingViewings, setPendingViewings] = useState(0)
   const { user, logout } = useAuth()
   const location = useLocation()
+
+  useEffect(() => {
+    fetch('/api/viewing-requests')
+      .then(r => r.ok ? r.json() : [])
+      .then((data: Array<{ status: string }>) => {
+        setPendingViewings(data.filter(v => v.status === 'pending').length)
+      })
+      .catch(() => {})
+  }, [])
 
   const navigation = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
@@ -32,6 +43,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { name: 'Sliders', href: '/sliders', icon: Image },
     { name: 'Staff', href: '/staff', icon: Shield },
     { name: 'Blogs', href: '/blogs', icon: FileText },
+    { name: 'Viewings', href: '/viewing-requests', icon: Eye },
     { name: 'Settings', href: '/settings', icon: Settings },
   ]
 
@@ -77,6 +89,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   >
                     <Icon className="mr-2 h-4 w-4 flex-shrink-0" />
                     {item.name}
+                    {item.name === 'Viewings' && pendingViewings > 0 && (
+                      <span className="ml-auto bg-amber-400 text-amber-900 text-xs font-bold px-1.5 py-0.5 rounded-full leading-none">
+                        {pendingViewings}
+                      </span>
+                    )}
                   </Link>
                 )
               })}
@@ -107,6 +124,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   >
                     <Icon className="mr-2 h-4 w-4 flex-shrink-0" />
                     {item.name}
+                    {item.name === 'Viewings' && pendingViewings > 0 && (
+                      <span className="ml-auto bg-amber-400 text-amber-900 text-xs font-bold px-1.5 py-0.5 rounded-full leading-none">
+                        {pendingViewings}
+                      </span>
+                    )}
                   </Link>
                 )
               })}

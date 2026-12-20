@@ -18,6 +18,7 @@ import BlogView from './pages/BlogView'
 import Reviews from './pages/Reviews'
 import DeliveryLocations from './pages/DeliveryLocations'
 import Settings from './pages/Settings'
+import ViewingRequests from './pages/ViewingRequests'
 import Layout from './components/Layout'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -75,6 +76,7 @@ function AppRoutes() {
                 <Route path="/blogs/view/:id" element={<BlogView />} />
                 <Route path="/reviews" element={<Reviews />} />
                 <Route path="/delivery-locations" element={<DeliveryLocations />} />
+                <Route path="/viewing-requests" element={<ViewingRequests />} />
                 <Route path="/settings" element={<Settings />} />
               </Routes>
             </Layout>
